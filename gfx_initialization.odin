@@ -565,7 +565,7 @@ _validate_physical_device_features :: proc(
 	compare :: proc(dst, src: $T) -> (field: string, success: bool) {
 		fields := reflect.struct_fields_zipped(T)
 		for f in fields {
-			_, ok := f.type.variant.(reflect.Type_Info_Boolean)
+			_, ok := f.type.variant.(^reflect.Type_Info_Boolean)
 			if !ok do continue
 
 			src_enabled := reflect.struct_field_value(src, f).(b32)
